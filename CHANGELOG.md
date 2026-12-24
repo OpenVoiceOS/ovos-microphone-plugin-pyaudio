@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-pyaudio/tree/0.0.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-pyaudio/compare/0.0.1a1...0.0.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#24](https://github.com/OpenVoiceOS/ovos-microphone-plugin-pyaudio/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-pyaudio/tree/0.0.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-pyaudio/compare/0.0.0a4...0.0.1a1)
