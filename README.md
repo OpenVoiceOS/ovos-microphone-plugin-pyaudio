@@ -15,8 +15,10 @@ plugin does not depend on `speech_recognition`.
 
 ## Install
 
-PyPI has prebuilt PyAudio packages for Windows. On Linux and macOS, the install
-compiles PyAudio, so you need a C compiler and the PortAudio development files.
+PyPI has prebuilt PyAudio packages for Windows, but not for every Python version
+or processor. On Linux and macOS, and on Windows without a prebuilt package, the
+install compiles PyAudio. You then need a C compiler and the PortAudio
+development files.
 
 On Debian and Ubuntu:
 

@@ -61,8 +61,8 @@ the `sample_rate` and `sample_channels` that you set.
 `float32_output` is `true`. The gain uses the Python `audioop` module. When
 Python cannot import `audioop`, the plugin ignores `multiplier` and logs
 nothing. Some Python versions have no `audioop` in the standard library. For
-them, `ovos-plugin-manager` 2.2.0 depends on the `audioop-lts` package, which
-supplies the module.
+them, `ovos-plugin-manager` 2.1.1 and later depends on the `audioop-lts` package,
+which supplies the module.
 
 ## Buffer
 

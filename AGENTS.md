@@ -12,7 +12,7 @@ The entry point is `opm.microphone` → `ovos-microphone-plugin-pyaudio`.
 | `pyproject.toml` | Metadata, dependencies and the entry point |
 | `test/unittests/test_microphone.py` | Unit tests. They put a stub in place of `pyaudio` |
 | `docs/` | User pages. `docs/check_examples.py` compares them with the source |
-| `.github/workflows/` | CI, from `OpenVoiceOS/gh-automations` |
+| `.github/workflows/` | CI. Every file except `conventional-label.yml` calls a workflow of `OpenVoiceOS/gh-automations` |
 
 ## Setup and checks
 
@@ -21,11 +21,15 @@ PyAudio compiles on Linux, so install `portaudio19-dev` first
 
 ```bash
 uv venv .venv
-uv pip install --python .venv/bin/python --prerelease=allow -e . pytest
+uv pip install --python .venv/bin/python --prerelease=allow -e . pytest ruff==0.15.22
 .venv/bin/pytest test                 # build_tests.yml, coverage.yml
-ruff check                            # lint.yml
+.venv/bin/ruff check                  # lint.yml
 python3 docs/check_examples.py        # docs tables and examples
 ```
+
+`lint.yml` takes its ruff release from `gh-automations`. A ruff finding does not
+fail the job. The job also runs `actionlint` on the workflow files, and an
+`actionlint` finding fails it.
 
 `opm-check.yml` checks that `ovos-plugin-manager` finds the entry point, imports
 the class and accepts its interface.
@@ -33,7 +37,9 @@ the class and accepts its interface.
 ## Rules
 
 - Branch from `dev` and open the pull request against `dev`.
-- A merge to `dev` publishes an alpha release (`release_workflow.yml`).
+- A merge to `dev` publishes an alpha release (`release_workflow.yml`). A merge
+  that changes only documentation publishes none. A `.py` file in `docs/` is not
+  documentation for this rule.
 - Do not edit `version.py`. Keep its `START_VERSION_BLOCK` and
   `END_VERSION_BLOCK` markers.
 - Give each pull request a conventional commit title. `conventional-label.yml`
